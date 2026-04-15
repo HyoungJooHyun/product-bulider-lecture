@@ -1,14 +1,90 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <title>로또 번호 추천기 (5게임)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f6f8;
+            padding-top: 80px;
+        }
+        h1 {
+            color: #333;
+        }
+        .set {
+            margin: 15px 0;
+        }
+        .ball {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            margin: 5px;
+            border-radius: 50%;
+            background: #4a90e2;
+            color: white;
+            font-weight: bold;
+        }
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #4a90e2;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #357abd;
+        }
+    </style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+
+<h1>🎰 로또 번호 추천기</h1>
+<p>버튼을 누르면 5게임이 한 번에 생성됩니다!</p>
+
+<div id="result"></div>
+
+<button onclick="generateLottoSets()">번호 생성</button>
+
+<script>
+function generateOneSet() {
+    let numbers = [];
+
+    while (numbers.length < 6) {
+        let num = Math.floor(Math.random() * 45) + 1;
+        if (!numbers.includes(num)) {
+            numbers.push(num);
+        }
+    }
+
+    return numbers.sort((a, b) => a - b);
+}
+
+function generateLottoSets() {
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "";
+
+    for (let i = 0; i < 5; i++) {
+        const set = generateOneSet();
+        const setDiv = document.createElement("div");
+        setDiv.className = "set";
+
+        set.forEach(num => {
+            const span = document.createElement("span");
+            span.className = "ball";
+            span.innerText = num;
+            setDiv.appendChild(span);
+        });
+
+        resultDiv.appendChild(setDiv);
+    }
+}
+</script>
+
 </body>
 </html>
